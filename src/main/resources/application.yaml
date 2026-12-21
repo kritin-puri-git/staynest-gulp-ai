@@ -6,6 +6,11 @@ spring:
     import:
       - optional:file:.env[.properties]
 
+  ai:
+    google:
+      genai:
+        api-key: ${STAYNEST_GEMINI_API_KEY}
+
   kafka:
     bootstrap-servers: localhost:9092
 

@@ -4,6 +4,7 @@ import bz.stub.parallelconsumer.reactor.ReactorProcessor;
 import com.example.staynest.gulpai.domain.EventDomain;
 import com.example.staynest.gulpai.domain.UserMessageDomain;
 import com.example.staynest.gulpai.enums.MessageType;
+import com.example.staynest.gulpai.service.GulpAiService;
 import jakarta.annotation.PostConstruct;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
@@ -29,15 +30,18 @@ public class MessageConsumer {
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final ObjectMapper objectMapper;
 
+    private final GulpAiService gulpAiService;
 
     public MessageConsumer(
             ReactorProcessor<String, String> reactorProcessor,
             KafkaTemplate<String, String> kafkaTemplate,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            GulpAiService gulpAiService
     ){
         this.reactorProcessor = reactorProcessor;
         this.kafkaTemplate = kafkaTemplate;
         this.objectMapper = objectMapper;
+        this.gulpAiService = gulpAiService;
     }
 
 
@@ -63,7 +67,7 @@ public class MessageConsumer {
 
         UserMessageDomain userMessageDomain = this.objectMapper.treeToValue(jsonNode.path("data"), UserMessageDomain.class);
 
-        String message = "Hey, Looking for me 😎, wait bit more. I'll be here😏, soon enough! ";
+        String message = this.gulpAiService.generateResponse(userMessageDomain.message());
 
         UserMessageDomain userMessageDomainResult = new UserMessageDomain(
                 "RE:"+userMessageDomain.clientMessageId(),

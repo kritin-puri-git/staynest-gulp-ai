@@ -25,9 +25,7 @@ public class MessageConsumerTest {
     @InjectMocks
     private MessageConsumer consumer;
 
-
     private static final String KAFKA_STAYNEST_GULP_AI_MESSAGE_DATA_TOPIC = "staynest.gulpai.messages";
-
 
     @Test
     public void shouldSubscribeToGulpAiTopic(){
