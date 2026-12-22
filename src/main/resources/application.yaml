@@ -10,6 +10,8 @@ spring:
     google:
       genai:
         api-key: ${STAYNEST_GEMINI_API_KEY}
+        decision:
+          api-key: ${STAYNEST_GEMINI_API_KEY}
 
   kafka:
     bootstrap-servers: localhost:9092
