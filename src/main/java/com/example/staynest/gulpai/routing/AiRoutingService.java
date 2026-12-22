@@ -37,26 +37,26 @@ public class AiRoutingService {
 
         modelScale = this.modelScaleMap.get(modelScale) == null ? defaultModelScale : modelScale;
 
-        System.out.println();
-        System.out.println("Model used: " + this.modelScaleMap.get(modelScale));
-        System.out.println();
-
         int totalModels = modelScaleMap.size();
 
-        for(int i = 0; i < totalModels; i++){
-
-            int scale = (i + modelScale) % totalModels;
-
-            scale = scale == 0 ? totalModels : scale;
-
+        for(int scale = modelScale; scale >=1; scale--){
             try {
 
                 return this.googleGenAiService.generateResponse(this.modelScaleMap.get(scale), message);
-
             } catch (Exception _) {
 
             }
         }
+
+        for(int scale = modelScale+1; scale <=totalModels; scale++){
+            try {
+
+                return this.googleGenAiService.generateResponse(this.modelScaleMap.get(scale), message);
+            } catch (Exception _) {
+
+            }
+        }
+
         return "Keep it slow dammit!";
     }
 
